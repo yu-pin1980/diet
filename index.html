@@ -1,0 +1,43 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>AIダイエットコーチ</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module">
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#39;");
+      }
+
+      import("./js/app.js").catch((error) => {
+        const app = document.querySelector("#app");
+        if (app) {
+          app.innerHTML = `
+            <main class="app-shell">
+              <section class="card section-stack">
+                <h2>読み込みエラー</h2>
+                <p>JavaScript の初期化で止まりました。</p>
+                <p class="analysis-subtext">${escapeHtml(error?.message || error)}</p>
+              </section>
+            </main>
+          `;
+        }
+
+        console.error(error);
+      });
+    </script>
+  </body>
+</html>
